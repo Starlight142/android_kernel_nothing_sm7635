@@ -4,6 +4,17 @@
 
 #include <linux/types.h>
 
+/*
+ * 6.1.177 moved struct sched_param into include/linux/sched.h (upstream
+ * b7f749a2). Only expose it to non-Android userspace (the KSU preinit
+ * helper) and never to the kernel build itself.
+ */
+#if !defined(__KERNEL__) && !defined(__ANDROID__)
+struct sched_param {
+	int sched_priority;
+};
+#endif
+
 #define SCHED_ATTR_SIZE_VER0	48	/* sizeof first published struct */
 #define SCHED_ATTR_SIZE_VER1	56	/* add: util_{min,max} */
 
